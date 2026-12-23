@@ -1,6 +1,6 @@
 // Runs before anything is painted. The page can be read and pressed before its script has arrived, so keep what was pressed and carry it out later.
 (function () {
-  if (location.hash.indexOf('#/m/') === 0 || location.hash === '#/trade') document.documentElement.classList.add('other')
+  if (location.hash.indexOf('#/m/') === 0 || /^#\/trade(\/|$)/.test(location.hash)) document.documentElement.classList.add('other')
   // this device has a machine of its own: don't show the starting one while it loads
   else try { if (localStorage.getItem('sift:mine')) document.documentElement.classList.add('mine') } catch (e) {}
   var on = true, lit = false, press = null, picks = [], swipe = null, from = null, later = null
